@@ -2,6 +2,19 @@ services:
   web:
     build: .
     ports:
-      - "5005:5000"
+      - "5005:80"
     volumes:
       - .:/app
+    depends_on:
+      - db
+    env_file:
+      - ./.env
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=myapp
+    volumes:
+      - postgres_data:/var/lib/postgresql
+volumes:
+  postgres_data:

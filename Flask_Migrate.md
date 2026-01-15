@@ -15,3 +15,4 @@ B. Migrate database after changing/updating table/schema:
 2. terminal:
     - flask db migrate
     - flask db upgrade
+
